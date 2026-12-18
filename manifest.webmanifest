@@ -1,0 +1,28 @@
+{
+ "name": "Writing Desk",
+ "short_name": "Writing Desk",
+ "description": "An accessible writing page for course assignments: no pasting, a locked PDF with a writing record and replay.",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#f4f1ea",
+ "theme_color": "#6b2a1a",
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

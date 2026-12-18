@@ -1,0 +1,37 @@
+# Keeps a fork of the Writing Desk up to date with the repository it was forked from.
+# It does nothing in the original repository. In a fork, turn it on once in the Actions tab.
+name: Get Writing Desk updates
+
+on:
+  schedule:
+    - cron: '23 7 * * *'   # once a day
+  workflow_dispatch:         # or run it by hand from the Actions tab
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pull in updates from the original repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          info=$(gh api "repos/$GITHUB_REPOSITORY")
+          if [ "$(echo "$info" | jq -r .fork)" != "true" ]; then
+            echo "This is the original repository, so there is nothing to sync."
+            exit 0
+          fi
+          branch=$(echo "$info" | jq -r .default_branch)
+          before=$(gh api "repos/$GITHUB_REPOSITORY/commits/$branch" --jq .sha)
+          gh repo sync "$GITHUB_REPOSITORY" --branch "$branch"
+          after=$(gh api "repos/$GITHUB_REPOSITORY/commits/$branch" --jq .sha)
+          if [ "$before" != "$after" ]; then
+            echo "Updated. Asking GitHub Pages to rebuild the site."
+            gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || echo "Pages will rebuild on its own."
+          else
+            echo "Already up to date."
+          fi

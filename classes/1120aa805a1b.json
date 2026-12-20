@@ -1,0 +1,20 @@
+{
+ "app": "writing-desk-assignments",
+ "id": "1120aa805a1b",
+ "course": "Writing Desk",
+ "instructor": "",
+ "classroom": "",
+ "pdfFont": "",
+ "assignments": [
+  {
+   "title": "Test",
+   "due": "",
+   "prompt": "Testing it",
+   "link": "",
+   "id": "i684a3i1p4",
+   "hide": true
+  }
+ ],
+ "at": "2026-12-20T22:12:35.257Z",
+ "v": "2026.12.20.2"
+}

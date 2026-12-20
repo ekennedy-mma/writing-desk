@@ -1,4 +1,4 @@
 {
- "v": "2026.12.20.2",
- "notes": "Instructor setup reorganized into tabs: Assignments, Check work, Students, Share, Settings. Assignments fold into one-line summaries."
+ "v": "2026.12.20.3",
+ "notes": "An Assignment pane keeps the prompt beside the page while students write."
 }

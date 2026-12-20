@@ -1,4 +1,4 @@
 {
- "v": "2026.12.20.3",
- "notes": "An Assignment pane keeps the prompt beside the page while students write."
+ "v": "2026.12.20.4",
+ "notes": "Assignments can link to an assignment sheet, such as a Google Doc."
 }
